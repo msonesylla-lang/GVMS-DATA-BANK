@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Profil - GVMS DATA BANK</title>
+<style>
+body {
+    background: #071522;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+.box {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #10283b;
+    border-radius: 15px;
+}
+h1 { color: #00d4ff; }
+p { padding: 10px; background: #18364d; border-radius: 8px; }
+a {
+    display: block;
+    padding: 12px;
+    margin-top: 15px;
+    background: #00a8cc;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>MON PROFIL</h1>
+<p>Bienvenue dans ton espace personnel.</p>
+<p>Nom : {{ session.get('nom', 'Utilisateur') }}</p>
+<p>Email : {{ session.get('email', 'Non renseigné') }}</p>
+<a href="/tableau">Retour au tableau de bord</a>
+<a href="/mot-de-passe">Changer mon mot de passe</a>
+</div>
+</body>
+</html>

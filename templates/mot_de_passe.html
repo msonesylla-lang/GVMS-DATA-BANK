@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changer mon mot de passe</title>
+<style>
+body {
+    background: #06111f;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+.box {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #0d2033;
+    border-radius: 18px;
+}
+h2 { color: #21d4e8; text-align: center; }
+input, button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+input {
+    background: #071a2b;
+    color: white;
+    border: 1px solid #31536a;
+}
+button {
+    background: #12c6dc;
+    border: none;
+    font-weight: bold;
+}
+a { color: #21d4e8; display: block; margin-top: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>CHANGER MON MOT DE PASSE</h2>
+
+<form method="POST" action="/mot-de-passe">
+<input type="password" name="ancien" placeholder="Ancien mot de passe" required>
+<input type="password" name="nouveau" placeholder="Nouveau mot de passe" minlength="6" required>
+<input type="password" name="confirmation" placeholder="Confirmer le nouveau mot de passe" minlength="6" required>
+<button type="submit">Modifier mon mot de passe</button>
+</form>
+
+<a href="/profil">Retour à mon profil</a>
+</div>
+</body>
+</html>

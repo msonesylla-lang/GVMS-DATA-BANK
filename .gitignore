@@ -1,0 +1,10 @@
+gvms.db
+*.db
+__pycache__/
+*.pyc
+*.sauvegarde
+*.save
+*.avant_correction
+*.erreur
+app_backup.py
+.env

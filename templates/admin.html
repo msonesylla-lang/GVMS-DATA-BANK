@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADMIN - GVMS DATA BANK</title>
+<style>
+body {
+    margin: 0;
+    padding: 20px;
+    background: #06111f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.box {
+    max-width: 700px;
+    margin: auto;
+    padding: 22px;
+    background: #0d2033;
+    border-radius: 18px;
+}
+h1 { color: #21d4e8; text-align: center; }
+.stat {
+    padding: 18px;
+    margin: 12px 0;
+    background: #102a40;
+    border-radius: 12px;
+}
+.stat strong { color: #21d4e8; font-size: 25px; }
+.user {
+    padding: 14px;
+    margin-top: 10px;
+    background: #18364d;
+    border-radius: 10px;
+}
+a {
+    display: block;
+    padding: 13px;
+    margin-top: 20px;
+    text-align: center;
+    background: #12c6dc;
+    color: #041521;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>GVMS DATA BANK</h1>
+<h2>ESPACE ADMINISTRATEUR</h2>
+
+<div class="stat">
+Utilisateurs inscrits :
+<strong>{{ total_users }}</strong>
+</div>
+
+<div class="stat">
+Transactions :
+<strong>{{ total_transactions }}</strong>
+</div>
+
+<h2>Liste des utilisateurs</h2>
+<form method="GET" action="/admin">
+    <input type="text" name="recherche" placeholder="Rechercher un numéro">
+    <button type="submit">Rechercher</button>
+</form>
+{% for user in users %}
+<div class="user">
+    <strong>Compte N° {{ user["id"] }}</strong><br>
+    Numéro : {{ user["numero"] }}<br>
+    Solde : {{ user["solde"] }} Mo
+</div>
+{% else %}
+<p>Aucun utilisateur.</p>
+<a href="/admin/utilisateur/{{ user['id'] }}">Voir le détail</a>
+{% endfor %}
+
+<a href="/deconnexion">Se déconnecter</a>
+<a href="/tableau">Retour au tableau de bord</a>
+<h2>Historique des transactions</h2>
+
+{% for t in historique %}
+<div class="user">
+    Type : {{ t["type"] }}<br>
+    Montant : {{ t["montant"] }} Mo<br>
+    Numéro : {{ t["numero_utilisateur"] or t["numero"] }}<br>
+    Date : {{ t["date"] }}
+</div>
+{% else %}
+<p>Aucune transaction.</p>
+{% endfor %}
+</div>
+</body>
+</html>

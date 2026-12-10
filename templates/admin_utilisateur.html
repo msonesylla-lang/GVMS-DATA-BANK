@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Détail utilisateur - GVMS DATA BANK</title>
+    <style>
+        body {
+            background: #071522;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .box {
+            background: #102638;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            color: #35d0a0;
+        }
+        a {
+            color: #35d0a0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #345;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Détail de l'utilisateur</h1>
+
+    <div class="box">
+        <h2>Informations</h2>
+        <p>Numéro : {{ utilisateur["numero"] }}</p>
+        <p>Identifiant : {{ utilisateur["id"] }}</p>
+        <h2>Solde actuel</h2>
+        <h1>{{ solde }} F CFA</h1>
+    </div>
+
+    <div class="box">
+        <h2>Historique des opérations</h2>
+
+        {% if historique %}
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Montant</th>
+                <th>Date</th>
+            </tr>
+            {% for operation in historique %}
+            <tr>
+                <td>{{ operation["type"] }}</td>
+                <td>{{ operation["montant"] }} F CFA</td>
+                <td>{{ operation["date"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Aucune opération enregistrée.</p>
+        {% endif %}
+    </div>
+
+    <p><a href="/admin">Retour à l'administration</a></p>
+
+</body>
+</html>

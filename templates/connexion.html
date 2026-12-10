@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion - GVMS DATA BANK</title>
+    <style>
+        body {
+            background: #071522;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+        }
+        .box {
+            max-width: 400px;
+            margin: 50px auto;
+            background: #10283b;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        h1 { color: #00e5ff; text-align: center; }
+        input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+        button {
+            background: #00c8e5;
+            font-weight: bold;
+        }
+        a { color: #00e5ff; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>GVMS DATA BANK</h1>
+        <h2>Connexion</h2>
+
+        {% with messages = get_flashed_messages() %}
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="tel" name="numero" placeholder="Numéro de téléphone" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <p>Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+    </div>
+</body>
+</html>
+
