@@ -1,10 +1,11 @@
+import os
 
 from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 from datetime import datetime
 app = Flask(__name__)
-app.secret_key = "gvms-cle-secrete-a-changer"
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 def connexion():
     conn = sqlite3.connect("gvms.db")
