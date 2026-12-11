@@ -60,6 +60,13 @@ def init_db():
 
     conn.commit()
     conn.close()
+
+init_db()
+
+@app.route("/")
+def accueil():
+    return render_template("index.html")
+
 @app.route("/inscription", methods=["GET", "POST"])
 def inscription():
     if request.method == "POST":
