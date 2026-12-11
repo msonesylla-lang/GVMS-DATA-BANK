@@ -37,6 +37,7 @@ a {
 <h1>MON PROFIL</h1>
 <p>Bienvenue dans ton espace personnel.</p>
 <p>Nom : {{ session.get('nom', 'Utilisateur') }}</p>
+<p>Numéro : {{ user["numero"] }}</p>
 <p>Email : {{ session.get('email', 'Non renseigné') }}</p>
 <a href="/tableau">Retour au tableau de bord</a>
 <a href="/mot-de-passe">Changer mon mot de passe</a>
