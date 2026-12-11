@@ -41,7 +41,12 @@ def init_db():
         conn.execute(
             "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'"
         )
-
+    admin_numero = os.environ.get("ADMIN_NUMERO", "").strip()
+    if admin_numero:
+        conn.execute(
+            "UPDATE users SET role = 'admin' WHERE numero = ?",
+            (admin_numero,)
+        )
     colonnes = [
         row["name"] for row in
         conn.execute("PRAGMA table_info(transactions)").fetchall()
