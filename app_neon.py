@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()
+
 import psycopg
 
 from flask import Flask, render_template, request, redirect, session, flash
@@ -8,7 +11,11 @@ from db_postgres import connexion, init_db
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
-
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=True
+)
 init_db()
 
 
@@ -133,8 +140,8 @@ def deposer():
 
     conn.commit()
     conn.close()
+    flash("Dépôt effectué avec succès !")
     return redirect("/tableau")
-
 
 @app.route("/recuperer", methods=["POST"])
 def recuperer():
@@ -180,8 +187,8 @@ def recuperer():
 
     conn.commit()
     conn.close()
+    flash("Récupération effectuée avec succès !")
     return redirect("/tableau")
-
 
 @app.route("/deconnexion")
 def deconnexion():
