@@ -1,73 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1425">
 <title>GVMS DATA BANK</title>
+
 <style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    background: #101827;
-    color: white;
-    font-family: Arial;
+    background: #0b1425;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 480px;
+    margin: auto;
+}
+
+header {
+    padding: 25px 5px;
     text-align: center;
-    padding: 20px;
 }
-h1 { color: #00d4ff; }
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #00d4ff;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
 .card {
-    background: #1e293b;
-    padding: 20px;
-    margin: 20px auto;
-    border-radius: 15px;
-    max-width: 350px;
+    background: #17243a;
+    border: 1px solid #263750;
+    padding: 23px;
+    margin: 18px 0;
+    border-radius: 18px;
 }
-input {
-    padding: 12px;
-    margin: 8px;
-    width: 85%;
-    border-radius: 8px;
-    border: none;
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
 }
-button {
-    background: #00d4ff;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.account-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+a {
+    text-decoration: none;
+}
+
+.account-links a {
+    flex: 1;
+    text-align: center;
+    background: #00c8ee;
+    color: #071525;
+    padding: 14px 8px;
+    border-radius: 10px;
+    font-size: 13px;
     font-weight: bold;
+}
+
+.account-links a:last-child {
+    background: #263750;
+    color: white;
+    border: 1px solid #00c8ee;
+}
+
+.balance {
+    background: linear-gradient(135deg, #075985, #123b66, #17243a);
+    border: 1px solid #087da8;
+    padding: 27px;
+    border-radius: 18px;
+}
+
+.balance-label {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.balance h1 {
+    font-size: 38px;
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+.balance small {
+    color: #bae6fd;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border-radius: 10px;
+    border: 1px solid #344761;
+    background: #0b1425;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00d4ff;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #00d4ff;
+    color: #071525;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.withdraw button {
+    background: #263750;
+    color: white;
+    border: 1px solid #00d4ff;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 5px;
+    color: #64748b;
+    font-size: 12px;
 }
 </style>
 </head>
+
 <body>
 
-<h1>GVMS DATA BANK</h1>
+<div class="container">
+
+<header>
+    <p>Votre plateforme de gestion de Mo</p>
+<div class="logo">GVMS DATA BANK</div>
+<div class="top-line"></div>
 <p>Votre plateforme de gestion de Mo</p>
+.top-line {
+    width: 75px;
+    height: 3px;
+    background: #00d4ff;
+    border-radius: 10px;
+    margin: 12px auto;
+}
+</header>
+
 <div class="card">
-    <h2>Accès à mon compte</h2>
-    <p><a href="/connexion">SE CONNECTER</a></p>
-    <p><a href="/inscription">CRÉER UN COMPTE</a></p>
+    <h2>Bienvenue sur GVMS</h2>
+    <div class="account-links">
+        <a href="/connexion">SE CONNECTER</a>
+        <a href="/inscription">CRÉER UN COMPTE</a>
+    </div>
 </div>
-<div class="card">
-<h2>Mon portefeuille</h2>
-<h1>0 Mo</h1>
-<p>Solde de démonstration</p>
+
+<div class="balance">
+    <p class="balance-label">MON PORTEFEUILLE</p>
+    <h1>0 Mo</h1>
+    <small>Solde de démonstration</small>
 </div>
 
 <div class="card">
-<h3>Déposer des Mo</h3>
-<form action="/deposer" method="POST">
-<input name="numero" placeholder="Numéro de téléphone" required>
-<input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
-<button type="submit">DÉPOSER</button>
-</form>
+    <h3>＋ Déposer des Mo</h3>
+    <form action="/deposer" method="POST">
+        <input name="numero"
+               placeholder="Numéro de téléphone"
+               required>
+
+        <input name="montant"
+               type="number"
+               placeholder="Quantité de Mo"
+               min="1"
+               required>
+
+        <button type="submit">DÉPOSER DES Mo</button>
+    </form>
 </div>
 
-<div class="card">
-<h3>Récupérer des Mo</h3>
-<form action="/recuperer" method="POST">
-<input name="numero" placeholder="Numéro de téléphone" required>
-<input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
-<button type="submit">RÉCUPÉRER</button>
-</form>
+<div class="card withdraw">
+    <h3>↗ Récupérer des Mo</h3>
+    <form action="/recuperer" method="POST">
+        <input name="numero"
+               placeholder="Numéro de téléphone"
+               required>
+
+        <input name="montant"
+               type="number"
+               placeholder="Quantité de Mo"
+               min="1"
+               required>
+
+        <button type="submit">RÉCUPÉRER DES Mo</button>
+    </form>
+</div>
+
+<footer>
+    GVMS DATA BANK © 2026<br>
+    Votre confiance, notre priorité.
+</footer>
+
 </div>
 
 </body>
 </html>
+
