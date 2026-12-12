@@ -40,11 +40,7 @@
         <h1>GVMS DATA BANK</h1>
         <h2>Connexion</h2>
 
-        {% with messages = get_flashed_messages() %}
-          {% for message in messages %}
-            <p>{{ message }}</p>
-          {% endfor %}
-        {% endwith %}
+        
 
         <form method="POST">
             <input type="tel" name="numero" placeholder="Numéro de téléphone" required>
