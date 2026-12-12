@@ -8,3 +8,10 @@ __pycache__/
 *.erreur
 app_backup.py
 .env
+
+# Fichiers sensibles et Android
+*.apk
+*.aab
+local.properties
+*.jks
+*.keystore
