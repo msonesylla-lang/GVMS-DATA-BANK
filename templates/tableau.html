@@ -102,6 +102,13 @@
 <div class="box">
     <h1>GVMS DATA BANK</h1>
     <p class="subtitle">Votre espace de gestion de données mobiles</p>
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div style="background:#7f1d1d;color:white;padding:15px;margin:15px;border-radius:10px;text-align:center;">
+{{ message }}
+</div>
+{% endfor %}
+{% endwith %}
 <a href="/profil" style="display:block; text-align:center; padding:13px; margin-bottom:20px; background:#12c6dc; color:#041521; text-decoration:none; border-radius:10px; font-weight:bold;">MON PROFIL</a>
     <h2>Mon portefeuille</h2>
     <div class="solde">
@@ -148,13 +155,7 @@
 
     <a class="logout" href="/deconnexion">Se déconnecter</a>
 </div>
-{% with messages = get_flashed_messages() %}
-{% for message in messages %}
-<div style="background:#7f1d1d;color:white;padding:15px;margin:15px;border-radius:10px;text-align:center;">
-{{ message }}
-</div>
-{% endfor %}
-{% endwith %}
+
 </body>
 </html>
 
