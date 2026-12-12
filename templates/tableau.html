@@ -96,7 +96,64 @@
             color: #42d9e9;
         }
         .note { color: #9ab4c8; font-size: 12px; }
-    </style>
+
+    /* DESIGN PREMIUM GVMS DATA BANK */
+    body {
+        background: radial-gradient(circle at top, #123653, #06111f 65%);
+        min-height: 100vh;
+    }
+
+    .box {
+        border: 1px solid #23718a;
+        box-shadow: 0 15px 50px rgba(0, 200, 230, 0.12);
+    }
+
+    h1 {
+        text-shadow: 0 0 18px rgba(33, 212, 232, 0.35);
+    }
+
+    .solde {
+        background: linear-gradient(135deg, #064e66, #087f8c, #07516a);
+        box-shadow: 0 8px 25px rgba(18, 198, 220, 0.15);
+    }
+
+    form, .transaction {
+        transition: transform .2s, border-color .2s;
+    }
+
+    form:focus-within, .transaction:hover {
+        border-color: #21d4e8;
+        transform: translateY(-2px);
+    }
+
+    button, .logout, #profile-link {
+        transition: .2s ease;
+    }
+
+    button:hover, #profile-link:hover {
+        background: #5ceafa;
+        transform: translateY(-2px);
+    }
+
+    input:focus, select:focus {
+        outline: 2px solid #21d4e8;
+        border-color: #21d4e8;
+    }
+
+    .transaction {
+        border-left: 4px solid #21d4e8;
+    }
+
+    .logout:hover {
+        background: #123b55;
+    }
+
+    @media (max-width: 400px) {
+        .box { padding: 17px; }
+        .solde strong { font-size: 29px; }
+    }
+
+</style>
 </head>
 <body>
 <div class="box">
