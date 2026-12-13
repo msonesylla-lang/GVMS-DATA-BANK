@@ -1,4 +1,3 @@
-
 name: Construire GVMS DATA BANK APK
 
 on:
@@ -40,4 +39,3 @@ jobs:
         with:
           name: GVMS-DATA-BANK-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
