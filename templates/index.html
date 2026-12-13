@@ -20,6 +20,13 @@ header{text-align:center;padding:30px 10px}
  font-size:29px;font-weight:900;
  letter-spacing:2px;color:#f5c542;
 }
+.logo img{
+    width:190px;
+    max-width:80%;
+    height:auto;
+    display:block;
+    margin:auto;
+}
 .tag{
  display:inline-block;margin-top:13px;
  padding:7px 15px;border:1px solid #f5c542;
@@ -96,7 +103,9 @@ footer{
 <div class="container">
 
 <header>
- <div class="logo">GVMS DATA BANK</div>
+<div class="logo">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="GVMS DATA BANK">
+</div>
  <div class="tag">ELITE EDITION</div>
  <div class="line"></div>
  <p>Votre plateforme de gestion de Mo</p>
