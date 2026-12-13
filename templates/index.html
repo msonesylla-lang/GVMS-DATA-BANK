@@ -4,229 +4,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1425">
-<title>GVMS DATA BANK</title>
+<meta name="theme-color" content="#080b14">
+<title>GVMS DATA BANK | Elite</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080b14;color:#fff;
+ font-family:Arial,sans-serif;
+ padding:22px;
 }
-
-body {
-    background: #0b1425;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    padding: 20px;
+.container{max-width:480px;margin:auto}
+header{text-align:center;padding:30px 10px}
+.logo{
+ font-size:29px;font-weight:900;
+ letter-spacing:2px;color:#f5c542;
 }
-
-.container {
-    max-width: 480px;
-    margin: auto;
+.tag{
+ display:inline-block;margin-top:13px;
+ padding:7px 15px;border:1px solid #f5c542;
+ border-radius:30px;color:#f5c542;
+ font-size:11px;letter-spacing:2px;
 }
-
-header {
-    padding: 25px 5px;
-    text-align: center;
+header p{color:#9ba7bd;margin-top:15px;font-size:14px}
+.line{
+ width:65px;height:3px;
+ background:linear-gradient(90deg,#f5c542,#168bff);
+ margin:18px auto;
+ border-radius:5px;
 }
-
-.logo {
-    font-size: 27px;
-    font-weight: 900;
-    color: #00d4ff;
-    letter-spacing: 1px;
+.hero{
+ background:linear-gradient(145deg,#171c2b,#101522);
+ border:1px solid #30384b;
+ border-radius:22px;padding:27px 22px;
+ margin:15px 0 20px;
 }
-
-header p {
-    color: #94a3b8;
-    margin-top: 10px;
+.hero small{color:#f5c542;letter-spacing:2px}
+.hero h1{font-size:27px;margin:15px 0}
+.hero p{color:#aab5c8;line-height:1.6;font-size:14px}
+.actions{display:flex;gap:10px;margin-top:22px}
+.actions a{
+ flex:1;text-align:center;padding:15px 8px;
+ border-radius:11px;text-decoration:none;
+ font-weight:bold;font-size:12px;
 }
-
-.card {
-    background: #17243a;
-    border: 1px solid #263750;
-    padding: 23px;
-    margin: 18px 0;
-    border-radius: 18px;
+.primary{background:#f5c542;color:#101522}
+.secondary{border:1px solid #168bff;color:#fff}
+.balance{
+ background:linear-gradient(130deg,#132b50,#101522);
+ border:1px solid #168bff;
+ padding:25px;border-radius:20px;margin:20px 0;
 }
-
-h2 {
-    font-size: 19px;
-    margin-bottom: 15px;
+.balance p{color:#b8c7dc;font-size:13px}
+.balance h2{font-size:38px;margin:15px 0;color:#f5c542}
+.balance small{color:#9ba7bd}
+.card{
+ background:#131927;border:1px solid #293449;
+ padding:22px;border-radius:18px;margin:17px 0;
 }
-
-h3 {
-    font-size: 17px;
-    margin-bottom: 17px;
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{color:#9ba7bd;font-size:12px;margin-bottom:12px}
+input{
+ width:100%;padding:15px;margin:9px 0;
+ background:#090e19;color:white;
+ border:1px solid #34435c;border-radius:10px;
+ font-size:15px;
 }
-
-.account-links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+input:focus{outline:none;border-color:#168bff}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:10px;
+ background:#f5c542;color:#101522;
+ font-weight:bold;font-size:14px;
 }
-
-a {
-    text-decoration: none;
+.withdraw button{
+ background:#142e50;color:white;
+ border:1px solid #168bff;
 }
-
-.account-links a {
-    flex: 1;
-    text-align: center;
-    background: #00c8ee;
-    color: #071525;
-    padding: 14px 8px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: bold;
+.note{
+ color:#e5bd56;font-size:11px;
+ text-align:center;margin-top:18px;line-height:1.5;
 }
-
-.account-links a:last-child {
-    background: #263750;
-    color: white;
-    border: 1px solid #00c8ee;
-}
-
-.balance {
-    background: linear-gradient(135deg, #075985, #123b66, #17243a);
-    border: 1px solid #087da8;
-    padding: 27px;
-    border-radius: 18px;
-}
-
-.top-line {
-    width: 75px;
-    height: 3px;
-    background: #00d4ff;
-    border-radius: 10px;
-    margin: 12px auto;
-}
-.balance-label {
-    color: #cbd5e1;
-    font-size: 14px;
-}
-
-.balance h1 {
-    font-size: 38px;
-    margin: 15px 0;
-    color: #ffffff;
-}
-
-.balance small {
-    color: #bae6fd;
-}
-
-input {
-    width: 100%;
-    padding: 15px;
-    margin: 9px 0;
-    border-radius: 10px;
-    border: 1px solid #344761;
-    background: #0b1425;
-    color: white;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #00d4ff;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 12px;
-    background: #00d4ff;
-    color: #071525;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.withdraw button {
-    background: #263750;
-    color: white;
-    border: 1px solid #00d4ff;
-}
-
-footer {
-    text-align: center;
-    padding: 25px 5px;
-    color: #64748b;
-    font-size: 12px;
+footer{
+ text-align:center;padding:28px 5px;
+ color:#68758b;font-size:12px;line-height:1.8;
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
-    <p>Votre plateforme de gestion de Mo</p>
-<div class="logo">GVMS DATA BANK</div>
-<div class="top-line"></div>
-<p>Votre plateforme de gestion de Mo</p>
+ <div class="logo">GVMS DATA BANK</div>
+ <div class="tag">ELITE EDITION</div>
+ <div class="line"></div>
+ <p>Votre plateforme de gestion de Mo</p>
 </header>
 
-<div class="card">
-    <h2>Bienvenue sur GVMS</h2>
-    <div class="account-links">
-        <a href="/connexion">SE CONNECTER</a>
-        <a href="/inscription">CRÉER UN COMPTE</a>
-    </div>
-</div>
+<section class="hero">
+ <small>BIENVENUE DANS VOTRE ESPACE</small>
+ <h1>Gérez vos Mo.<br>En toute simplicité.</h1>
+ <p>Découvrez une plateforme conçue pour vous permettre de consulter et gérer votre portefeuille.</p>
+ <div class="actions">
+  <a class="primary" href="/connexion">SE CONNECTER</a>
+  <a class="secondary" href="/inscription">S'INSCRIRE</a>
+ </div>
+</section>
 
-<div class="balance">
-    <p class="balance-label">MON PORTEFEUILLE</p>
-    <h1>0 Mo</h1>
-    <small>Solde de démonstration</small>
-</div>
+<section class="balance">
+ <p>MON PORTEFEUILLE</p>
+ <h2>0 Mo</h2>
+ <small>Solde de démonstration</small>
+</section>
 
-<div class="card">
-    <h3>＋ Déposer des Mo</h3>
-    <form action="/deposer" method="POST">
-        <input name="numero"
-               placeholder="Numéro de téléphone"
-               required>
+<section class="card">
+ <h3>＋ Déposer des Mo</h3>
+ <p>Formulaire de démonstration</p>
+ <form action="/deposer" method="POST">
+  <input name="numero" placeholder="Numéro de téléphone" required>
+  <input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
+  <button type="submit">DÉPOSER DES Mo</button>
+ </form>
+</section>
 
-        <input name="montant"
-               type="number"
-               placeholder="Quantité de Mo"
-               min="1"
-               required>
+<section class="card withdraw">
+ <h3>↗ Récupérer des Mo</h3>
+ <p>Formulaire de démonstration</p>
+ <form action="/recuperer" method="POST">
+  <input name="numero" placeholder="Numéro de téléphone" required>
+  <input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
+  <button type="submit">RÉCUPÉRER DES Mo</button>
+ </form>
+</section>
 
-        <button type="submit">DÉPOSER DES Mo</button>
-    </form>
-</div>
-
-<div class="card withdraw">
-    <h3>↗ Récupérer des Mo</h3>
-    <form action="/recuperer" method="POST">
-        <input name="numero"
-               placeholder="Numéro de téléphone"
-               required>
-
-        <input name="montant"
-               type="number"
-               placeholder="Quantité de Mo"
-               min="1"
-               required>
-
-        <button type="submit">RÉCUPÉRER DES Mo</button>
-    </form>
-</div>
+<p class="note">Les opérations affichées sur cette page sont des simulations. Aucun transfert réel n'est effectué.</p>
 
 <footer>
-    GVMS DATA BANK © 2026<br>
-    Votre confiance, notre priorité.
+ GVMS DATA BANK © 2026<br>
+ Votre confiance, notre priorité.
 </footer>
 
 </div>
-
 </body>
 </html>
 
