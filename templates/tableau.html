@@ -1,218 +1,366 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GVMS DATA BANK - Mon espace</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            padding: 24px 14px;
-            background: #06111f;
-            color: #edf7ff;
-            font-family: Arial, sans-serif;
-        }
-        .box {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 24px;
-            background: #0d2033;
-            border: 1px solid #183b52;
-            border-radius: 22px;
-            box-shadow: 0 18px 45px rgba(0,0,0,.28);
-        }
-        h1 {
-            margin: 0 0 8px;
-            color: #21d4e8;
-            text-align: center;
-            font-size: 27px;
-            letter-spacing: 1px;
-        }
-        .subtitle {
-            margin: 0 0 25px;
-            text-align: center;
-            color: #9ab4c8;
-            font-size: 13px;
-        }
-        h2 { font-size: 20px; margin: 22px 0 12px; }
-        h3 { font-size: 17px; margin: 25px 0 12px; color: #dffaff; }
-        .solde {
-            padding: 23px;
-            text-align: center;
-            border-radius: 17px;
-            background: linear-gradient(135deg, #07516a, #087b83);
-            border: 1px solid #1598a5;
-        }
-        .solde p { margin: 0 0 9px; color: #d5faff; }
-        .solde strong { display: block; color: white; font-size: 34px; }
-        form {
-            margin-top: 12px;
-            padding: 16px;
-            border-radius: 15px;
-            background: #102a40;
-            border: 1px solid #1c4058;
-        }
-        label { display: block; margin-bottom: 8px; color: #b9d3e4; font-size: 14px; }
-        select, input, button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 9px;
-            border-radius: 10px;
-            font-size: 15px;
-        }
-        select, input {
-            color: #f3fbff;
-            background: #071a2b;
-            border: 1px solid #31536a;
-        }
-        button {
-            border: 0;
-            background: #12c6dc;
-            color: #041521;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .transaction {
-            margin-top: 11px;
-            padding: 15px;
-            background: #102a40;
-            border: 1px solid #1c4058;
-            border-radius: 13px;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-        .transaction strong { color: #31d9e8; }
-        .date { color: #9ab4c8; font-size: 13px; }
-        .logout {
-            display: block;
-            margin-top: 25px;
-            padding: 13px;
-            text-align: center;
-            border: 1px solid #31536a;
-            border-radius: 10px;
-            text-decoration: none;
-            color: #42d9e9;
-        }
-        .note { color: #9ab4c8; font-size: 12px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>GVMS DATA BANK - Mon portefeuille</title>
 
-    /* DESIGN PREMIUM GVMS DATA BANK */
-    body {
-        background: radial-gradient(circle at top, #123653, #06111f 65%);
-        min-height: 100vh;
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 22px 14px 35px;
+    min-height: 100vh;
+    background: #071426;
+    color: #f2f7ff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 520px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #25d9e9;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    margin-top: 5px;
+    color: #91a9c0;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+.profile {
+    text-decoration: none;
+    background: #15304a;
+    color: #35d9e8;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.welcome {
+    margin-bottom: 20px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+.welcome p {
+    color: #91a9c0;
+    font-size: 13px;
+    margin: 0;
+}
+
+.alert {
+    background: #672b36;
+    color: white;
+    padding: 14px;
+    margin: 14px 0;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.wallet {
+    padding: 25px 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #07536c, #087f91, #063d5d);
+    border: 1px solid #159db1;
+    box-shadow: 0 12px 35px rgba(0, 190, 220, .12);
+}
+
+.wallet-label {
+    color: #d2f8ff;
+    font-size: 14px;
+}
+
+.balance {
+    display: block;
+    margin: 13px 0;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.wallet-note {
+    color: #c1eaf0;
+    font-size: 12px;
+}
+
+.section-title {
+    margin: 27px 0 13px;
+    font-size: 18px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.action {
+    padding: 18px 12px;
+    border-radius: 16px;
+    background: #102943;
+    border: 1px solid #244862;
+    color: white;
+    text-align: center;
+}
+
+.action-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.action strong {
+    display: block;
+    font-size: 14px;
+}
+
+.action small {
+    display: block;
+    margin-top: 6px;
+    color: #91a9c0;
+    font-size: 11px;
+}
+
+.panel {
+    padding: 18px;
+    margin-top: 13px;
+    background: #10243a;
+    border: 1px solid #24435d;
+    border-radius: 17px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #c7d9e8;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #34536b;
+    background: #07182b;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #25d9e9;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #20c9dc;
+    color: #061725;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #66eafa;
+}
+
+.note {
+    color: #91a9c0;
+    font-size: 11px;
+    margin-bottom: 0;
+}
+
+.transaction {
+    padding: 15px;
+    margin-top: 11px;
+    border-radius: 13px;
+    background: #102943;
+    border: 1px solid #244862;
+    border-left: 4px solid #25d9e9;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.transaction strong {
+    color: #35d9e8;
+}
+
+.date {
+    color: #91a9c0;
+    font-size: 11px;
+}
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    color: #91a9c0;
+    background: #10243a;
+    border-radius: 13px;
+    font-size: 13px;
+}
+
+.logout {
+    display: block;
+    margin-top: 28px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #34536b;
+    border-radius: 12px;
+    color: #ff9a9a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    color: #6f879e;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+@media(max-width: 380px) {
+    .balance {
+        font-size: 29px;
     }
 
-    .box {
-        border: 1px solid #23718a;
-        box-shadow: 0 15px 50px rgba(0, 200, 230, 0.12);
+    .wallet {
+        padding: 20px 16px;
     }
-
-    h1 {
-        text-shadow: 0 0 18px rgba(33, 212, 232, 0.35);
-    }
-
-    .solde {
-        background: linear-gradient(135deg, #064e66, #087f8c, #07516a);
-        box-shadow: 0 8px 25px rgba(18, 198, 220, 0.15);
-    }
-
-    form, .transaction {
-        transition: transform .2s, border-color .2s;
-    }
-
-    form:focus-within, .transaction:hover {
-        border-color: #21d4e8;
-        transform: translateY(-2px);
-    }
-
-    button, .logout, #profile-link {
-        transition: .2s ease;
-    }
-
-    button:hover, #profile-link:hover {
-        background: #5ceafa;
-        transform: translateY(-2px);
-    }
-
-    input:focus, select:focus {
-        outline: 2px solid #21d4e8;
-        border-color: #21d4e8;
-    }
-
-    .transaction {
-        border-left: 4px solid #21d4e8;
-    }
-
-    .logout:hover {
-        background: #123b55;
-    }
-
-    @media (max-width: 400px) {
-        .box { padding: 17px; }
-        .solde strong { font-size: 29px; }
-    }
-
+}
 </style>
 </head>
+
 <body>
-<div class="box">
-    <h1>GVMS DATA BANK</h1>
-    <p class="subtitle">Votre espace de gestion de données mobiles</p>
-{% with messages = get_flashed_messages() %}
-{% for message in messages %}
-<div style="background:#7f1d1d;color:white;padding:15px;margin:15px;border-radius:10px;text-align:center;">
-{{ message }}
-</div>
-{% endfor %}
-{% endwith %}
-<a href="/profil" style="display:block; text-align:center; padding:13px; margin-bottom:20px; background:#12c6dc; color:#041521; text-decoration:none; border-radius:10px; font-weight:bold;">MON PROFIL</a>
-    <h2>Mon portefeuille</h2>
-    <div class="solde">
-        <p>Solde disponible</p>
-        <strong>{{ solde }} Mo</strong>
+<div class="container">
+
+    <header class="header">
+        <div class="logo">
+            GVMS DATA BANK
+            <span>Votre espace de gestion de Mo</span>
+        </div>
+        <a class="profile" href="/profil">MON PROFIL</a>
+    </header>
+
+    <section class="welcome">
+        <h2>Bienvenue sur GVMS</h2>
+        <p>Gérez votre portefeuille en toute simplicité.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="wallet">
+        <div class="wallet-label">MON PORTEFEUILLE</div>
+        <strong class="balance">{{ solde }} Mo</strong>
+        <div class="wallet-note">Solde disponible · Mode simulation</div>
+    </section>
+
+    <h3 class="section-title">Mes opérations</h3>
+
+    <div class="actions">
+        <div class="action">
+            <div class="action-icon">＋</div>
+            <strong>Déposer des Mo</strong>
+            <small>Ajouter des Mo</small>
+        </div>
+        <div class="action">
+            <div class="action-icon">↗</div>
+            <strong>Récupérer des Mo</strong>
+            <small>Retirer des Mo</small>
+        </div>
     </div>
 
-    <h3>Déposer des Mo</h3>
-    <form method="POST" action="/deposer">
-        <label>Choisir l'opérateur :</label>
+    <h3 class="section-title">Déposer des Mo</h3>
+
+    <form class="panel" method="POST" action="/deposer">
+        <label>Choisir l'opérateur</label>
         <select name="operateur" required>
             <option value="Orange Mali">Orange Mali</option>
             <option value="Moov Africa Malitel">Moov Africa Malitel</option>
             <option value="Telecel Mali">Telecel Mali</option>
         </select>
-        <input type="number" name="montant" min="1" placeholder="Montant en Mo" required>
-        <button type="submit">Déposer des Mo</button>
-        <p class="note">Mode simulation</p>
+
+        <label>Montant en Mo</label>
+        <input type="number" name="montant" min="1"
+               step="1" placeholder="Entrez le montant" required>
+
+        <button type="submit">＋ Déposer maintenant</button>
+        <p class="note">Opération en mode simulation.</p>
     </form>
 
-    <h3>Récupérer des Mo</h3>
-    <form method="POST" action="/recuperer">
-        <label>Choisir l'opérateur :</label>
+    <h3 class="section-title">Récupérer des Mo</h3>
+
+    <form class="panel" method="POST" action="/recuperer">
+        <label>Choisir l'opérateur</label>
         <select name="operateur" required>
             <option value="Orange Mali">Orange Mali</option>
             <option value="Moov Africa Malitel">Moov Africa Malitel</option>
             <option value="Telecel Mali">Telecel Mali</option>
         </select>
-        <input type="number" name="montant" min="1" placeholder="Montant en Mo" required>
-        <button type="submit">Récupérer des Mo</button>
-        <p class="note">Mode simulation</p>
+
+        <label>Montant en Mo</label>
+        <input type="number" name="montant" min="1"
+               step="1" placeholder="Entrez le montant" required>
+
+        <button type="submit">↗ Récupérer maintenant</button>
+        <p class="note">Opération en mode simulation.</p>
     </form>
 
-    <h3>Historique des transactions</h3>
+    <h3 class="section-title">Historique des transactions</h3>
+
     {% for t in transactions %}
         <div class="transaction">
             <strong>Transaction N° {{ t["id"] }}</strong><br>
-            {{ t["type"] }} : {{ t["montant"] }} Mo - {{ t["operateur"] }}<br>
+            {{ t["type"] }} : {{ t["montant"] }} Mo<br>
+            Opérateur : {{ t["operateur"] }}<br>
             <span class="date">Date : {{ t["date"] }}</span>
         </div>
     {% else %}
-        <p>Aucune transaction pour le moment.</p>
+        <div class="empty">
+            Aucune transaction pour le moment.
+        </div>
     {% endfor %}
 
     <a class="logout" href="/deconnexion">Se déconnecter</a>
-</div>
 
+    <footer class="footer">
+        GVMS DATA BANK © 2026<br>
+        Votre confiance, notre priorité.
+    </footer>
+
+</div>
 </body>
 </html>
-
