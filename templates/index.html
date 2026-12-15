@@ -50,6 +50,7 @@ header p{color:#9ba7bd;margin-top:15px;font-size:14px}
 .hero h1{font-size:27px;margin:15px 0}
 .hero p{color:#aab5c8;line-height:1.6;font-size:14px}
 .actions{display:flex;gap:10px;margin-top:22px}
+.guest{display:block;text-align:center;margin-top:13px;padding:15px 8px;border:1px solid #f5c542;border-radius:11px;text-decoration:none;color:#f5c542;font-weight:bold;font-size:12px}
 .actions a{
  flex:1;text-align:center;padding:15px 8px;
  border-radius:11px;text-decoration:none;
@@ -109,30 +110,27 @@ footer{
 <div class="container">
 
 <header>
- <div class="tag">ELITE EDITION</div>
- <div class="line"></div>
- <p>Votre plateforme de gestion de Mo</p>
+
+
+
 </header>
 
 <section class="hero">
- <small>BIENVENUE DANS VOTRE ESPACE</small>
+
  <h1>Gérez vos Mo.<br>En toute simplicité.</h1>
  <p>Découvrez une plateforme conçue pour vous permettre de consulter et gérer votre portefeuille.</p>
  <div class="actions">
   <a class="primary" href="/connexion">SE CONNECTER</a>
   <a class="secondary" href="/inscription">S'INSCRIRE</a>
  </div>
+ <a class="guest" href="/visiteur">ENTRER SANS CONNEXION</a>
 </section>
 
-<section class="balance">
- <p>MON PORTEFEUILLE</p>
- <h2>0 Mo</h2>
- <small>Solde de démonstration</small>
-</section>
+
 
 <section class="card">
  <h3>＋ Déposer des Mo</h3>
- <p>Formulaire de démonstration</p>
+
  <form action="/deposer" method="POST">
   <input name="numero" placeholder="Numéro de téléphone" required>
   <input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
@@ -142,7 +140,7 @@ footer{
 
 <section class="card withdraw">
  <h3>↗ Récupérer des Mo</h3>
- <p>Formulaire de démonstration</p>
+
  <form action="/recuperer" method="POST">
   <input name="numero" placeholder="Numéro de téléphone" required>
   <input name="montant" type="number" placeholder="Quantité de Mo" min="1" required>
