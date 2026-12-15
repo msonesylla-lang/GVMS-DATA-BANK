@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GVMS DATA BANK</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro {
+    text-align: center;
+    width: 100%;
+    padding: 25px;
+    animation: apparition 2s ease;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e9bd55;
+    text-shadow: 0 0 15px #d99b22;
+    animation: lumiere 2s infinite alternate;
+}
+
+.edition {
+    color: white;
+    letter-spacing: 7px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.ligne {
+    width: 0;
+    height: 3px;
+    background: #e9bd55;
+    margin: 25px auto;
+    animation: ouvrir 2s forwards;
+}
+
+.message {
+    color: #e9bd55;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.description {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.bouton {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 35px;
+    background: linear-gradient(45deg, #a87519, #ffe08a, #a87519);
+    color: #080808;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 0 25px #b8862b;
+    animation: pulsation 1.5s infinite;
+}
+
+.particules {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(#e9bd55 1px, transparent 2px);
+    background-size: 55px 55px;
+    opacity: .25;
+    animation: defiler 15s linear infinite;
+}
+
+@keyframes apparition {
+    from {opacity: 0; transform: scale(.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes lumiere {
+    from {text-shadow: 0 0 5px #b8862b;}
+    to {text-shadow: 0 0 30px #ffd76a;}
+}
+
+@keyframes ouvrir {
+    to {width: 180px;}
+}
+
+@keyframes pulsation {
+    50% {transform: scale(1.06);}
+}
+
+@keyframes defiler {
+    to {background-position: 55px 110px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="particules"></div>
+
+<div class="intro">
+
+    <div class="logo">GVMS DATA BANK</div>
+
+    <div class="edition">ELITE EDITION</div>
+
+    <div class="ligne"></div>
+
+    <div class="message">
+        GÉREZ VOS Mo EN TOUTE SIMPLICITÉ
+    </div>
+
+    <div class="description">
+        Une nouvelle expérience.<br>
+        Moderne, élégante et proche de vous.<br><br>
+        PLUS PROCHE DE VOUS !
+    </div>
+
+    <a href="/accueil" class="bouton">
+        ENTRER DANS L'APPLICATION
+    </a>
+
+</div>
+
+</body>
+</html>

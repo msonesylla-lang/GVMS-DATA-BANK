@@ -21,8 +21,12 @@ init_db()
 
 @app.route("/")
 def accueil():
-    return render_template("index.html")
+    return render_template("intro.html")
 
+
+@app.route("/accueil")
+def page_accueil():
+    return render_template("index.html")
 
 @app.route("/visiteur")
 def visiteur():
