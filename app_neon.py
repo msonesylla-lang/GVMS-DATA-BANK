@@ -24,6 +24,17 @@ def accueil():
     return render_template("index.html")
 
 
+@app.route("/visiteur")
+def visiteur():
+    session["visiteur"] = True
+    return redirect("/visiteur-espace")
+
+@app.route("/visiteur-espace")
+def visiteur_espace():
+    if not session.get("visiteur"):
+        return redirect("/")
+    return render_template("visiteur.html")
+
 @app.route("/inscription", methods=["GET", "POST"])
 def inscription():
     if request.method == "POST":
